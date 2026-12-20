@@ -1,12 +1,14 @@
 name = "redespresso"
+main = "src/index.js"
 compatibility_date = "2026-12-01"
 
-[assets]
-directory = "./public"
+# index.html과 사진을 워커 코드 안에 함께 담아요 (assets 업로드는 401로 막혀 쓰지 않음).
+rules = [
+  { type = "Text", globs = ["**/*.html"], fallthrough = true },
+  { type = "Data", globs = ["**/*.jpg"], fallthrough = true },
+]
 
-# After the redespresso.co.kr zone is on Cloudflare (nameservers changed at Gabia),
-# uncomment to attach the domain:
-# routes = [
-#   { pattern = "redespresso.co.kr", custom_domain = true },
-#   { pattern = "www.redespresso.co.kr", custom_domain = true },
-# ]
+routes = [
+  { pattern = "redespresso.co.kr", custom_domain = true },
+  { pattern = "www.redespresso.co.kr", custom_domain = true },
+]
