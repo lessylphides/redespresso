@@ -30,9 +30,12 @@ figure{margin:0}
 figcaption{font-size:12.5px;color:var(--soft);margin-top:10px}figcaption a{color:inherit}
 .hero{padding:40px 0 10px}
 .hero img{height:min(88vh,720px);height:min(88svh,720px);object-position:30% 50%}
-.hero .title{padding:34px 0 0}
-.hero h1{font-size:clamp(38px,11vw,72px);white-space:nowrap}
-.hero .sub{font-family:"Noto Serif KR",serif;font-size:clamp(19px,2.6vw,26px);color:var(--soft);margin:12px 0 0}
+.hero .card{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 2px 6px rgba(40,15,10,.06),0 18px 44px -12px rgba(40,15,10,.28)}
+.hero .card img{box-shadow:none;border-radius:0}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,4,0) 45%,rgba(20,6,4,.7) 100%)}
+.hero .title{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(20px,4vw,44px) clamp(26px,4vw,44px);color:#fff}
+.hero h1{font-size:clamp(38px,11vw,72px);white-space:nowrap;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .sub{font-family:"Noto Serif KR",serif;font-size:clamp(19px,2.6vw,26px);color:#f6e3d6;margin:12px 0 0;text-shadow:0 1px 12px rgba(0,0,0,.4)}
 section{padding:72px 0}
 h2{font-size:clamp(18px,5.4vw,40px);margin-bottom:16px;white-space:nowrap}
 @supports (width:1cqi){.wrap>div,.split>div,.visit .wrap{container-type:inline-size}h2{font-size:min(40px,calc(100cqi / var(--n,14)))}}
@@ -51,13 +54,16 @@ footer p{margin:0 0 6px}footer a{color:inherit}
 <header class="hero">
  <div class="wrap">
   <figure class="float">
-   <img src="img/cederberg-sunrise.jpg" alt="해 뜨는 남아공 세더버그 산맥과 사암 바위" width="1550" height="499">
+   <div class="card">
+    <img src="img/cederberg-sunrise.jpg" alt="해 뜨는 남아공 세더버그 산맥과 사암 바위" width="1550" height="499">
+    <div class="shade" aria-hidden="true"></div>
+    <div class="title">
+     <h1>레드에스프레소</h1>
+     <p class="sub">세더버그의 루이보스를, 에스프레소로</p>
+    </div>
+   </div>
    <figcaption>사진: Sean Brookes · Unsplash · 세더버그, 남아공</figcaption>
   </figure>
-  <div class="title">
-   <h1>레드에스프레소</h1>
-   <p class="sub">세더버그의 루이보스를, 에스프레소로</p>
-  </div>
  </div>
 </header>
 
